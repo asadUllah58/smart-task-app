@@ -1,0 +1,1 @@
+- [Use enums over union types](feedback_use_enums.md) — Prefer TS enums over string union types for status values

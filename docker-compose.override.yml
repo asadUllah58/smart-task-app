@@ -1,0 +1,31 @@
+# Dev overrides — auto-loaded by `docker compose up` alongside docker-compose.yml
+services:
+  backend:
+    volumes:
+      - ./backend/src:/app/src          # Hot reload backend source
+      - ./backend/package.json:/app/package.json
+      - backend_modules:/app/node_modules  # Preserve container node_modules
+
+  frontend:
+    volumes:
+      - ./frontend/src:/app/src          # Hot reload frontend source
+      - ./frontend/package.json:/app/package.json
+      - ./frontend/index.html:/app/index.html
+      - frontend_modules:/app/node_modules  # Preserve container node_modules
+
+  billing:
+    volumes:
+      - ./billing/src:/app/src             # Hot reload billing source
+      - ./billing/package.json:/app/package.json
+      - billing_modules:/app/node_modules  # Preserve container node_modules
+
+  e2e:
+    volumes:
+      - ./e2e:/app                         # Live-reload test files without rebuilding
+      - e2e_modules:/app/node_modules      # Preserve container node_modules
+
+volumes:
+  backend_modules:
+  frontend_modules:
+  billing_modules:
+  e2e_modules:

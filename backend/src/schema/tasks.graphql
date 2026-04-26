@@ -1,0 +1,54 @@
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  DONE
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+type Task {
+  id: ID!
+  title: String!
+  description: String
+  status: TaskStatus!
+  priority: TaskPriority!
+  position: Int!
+  createdAt: String!
+  updatedAt: String!
+}
+
+input TaskOrderInput {
+  id: ID!
+  status: TaskStatus!
+  position: Int!
+}
+
+input CreateTaskInput {
+  title: String!
+  description: String
+  status: TaskStatus = TODO
+  priority: TaskPriority = MEDIUM
+}
+
+input UpdateTaskInput {
+  title: String
+  description: String
+  status: TaskStatus
+  priority: TaskPriority
+}
+
+type Query {
+  tasks(status: TaskStatus): [Task!]!
+  task(id: ID!): Task
+}
+
+type Mutation {
+  createTask(input: CreateTaskInput!): Task!
+  updateTask(id: ID!, input: UpdateTaskInput!): Task!
+  deleteTask(id: ID!): Boolean!
+  reorderTasks(input: [TaskOrderInput!]!): [Task!]!
+}
